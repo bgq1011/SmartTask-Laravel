@@ -103,6 +103,7 @@ class ListController extends Controller
         return [
             'userLists'  => $userLists,
             'taskCounts' => Task::getTaskCounts($userId, $userLists),
+            'stats'      => Task::getStatistics($userId),
         ];
     }
 

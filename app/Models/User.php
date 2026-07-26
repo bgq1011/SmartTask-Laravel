@@ -15,7 +15,6 @@ class User extends Authenticatable
     protected $hidden = ['password', 'remember_token', 'api_token'];
 
     protected $casts = [
-        'email_verified_at' => 'datetime',
         'password' => 'hashed',
     ];
 
@@ -41,7 +40,7 @@ class User extends Authenticatable
 
     public function teams()
     {
-        return $this->belongsToMany(Team::class, 'team_members')->withPivot('role')->withTimestamps();
+        return $this->belongsToMany(Team::class, 'team_members')->withPivot('role');
     }
 
     public function activityLogs()

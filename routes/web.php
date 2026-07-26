@@ -59,7 +59,6 @@ Route::middleware('auth')->group(function () {
     Route::get('/teams', [TeamController::class, 'index'])->name('teams.index');
     Route::get('/teams/create', [TeamController::class, 'create'])->name('teams.create');
     Route::post('/teams/create', [TeamController::class, 'store'])->name('teams.store');
-    Route::post('/teams/store', [TeamController::class, 'store']);
     Route::get('/teams/detail', [TeamController::class, 'detail'])->name('teams.detail');
     Route::post('/teams/add-member', [TeamController::class, 'addMember'])->name('teams.addMember');
     Route::post('/teams/remove-member', [TeamController::class, 'removeMember'])->name('teams.removeMember');

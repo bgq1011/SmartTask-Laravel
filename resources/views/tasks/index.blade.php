@@ -145,7 +145,7 @@ $buildUrl = function (array $overrides = []) use ($filter, $sort, $page, $isSear
         </form>
     @endif
 
-    @if (empty($tasks))
+    @if ($tasks->isEmpty())
         <div class="empty-state-vertical">
             <div class="empty-icon">
                 <i class="fa-solid {{ $isTrash ? 'fa-trash-can' : ($isSearch ? 'fa-magnifying-glass' : 'fa-clipboard-check') }}"></i>

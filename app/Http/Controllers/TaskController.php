@@ -95,11 +95,13 @@ class TaskController extends Controller
         $data['user_id'] = $userId;
         $data['attachment_path'] = $attachment['path'] ?? null;
         $data['attachment_name'] = $attachment['name'] ?? null;
+        $data['completed'] = $data['progress'] >= 100;
 
         $task = Task::create($data);
 
         if (!$task) {
-            return redirect('/tasks/create')->withErrors([], 'Không lưu được công việc.')->withInput();
+            session()->flash('error', 'Không lưu được công việc.');
+            return redirect('/tasks/create')->withInput();
         }
 
         ActivityLog::log($userId, 'create', 'task', $task->id, 'Thêm công việc: ' . $data['title']);
@@ -212,7 +214,8 @@ class TaskController extends Controller
             return redirect('/');
         }
 
-        return redirect($backUrl)->withErrors([], 'Không cập nhật được công việc.')->withInput();
+        session()->flash('error', 'Không cập nhật được công việc.');
+        return redirect($backUrl)->withInput();
     }
 
     public function kanban()
@@ -414,6 +417,11 @@ class TaskController extends Controller
             } else {
                 $teamId = (int) $rawTeamInput;
             }
+        }
+
+        // Fallback: form tạo task gửi list_id riêng (không qua team_id)
+        if ($listId === null && $teamId === null && $request->filled('list_id')) {
+            $listId = (int) $request->input('list_id');
         }
 
         return [

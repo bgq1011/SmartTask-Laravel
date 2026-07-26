@@ -1,10 +1,12 @@
 @extends('layouts.app')
 
 @php
-$title = "S\u{1EED}a c\u{00F4}ng vi\u{1EC7}c";
+$title = "Sửa công việc";
 
 $value = function ($key) use ($task) {
-    return old($key, $task[$key] ?? '');
+    $v = $task->{$key} ?? '';
+    if ($v instanceof \Carbon\Carbon) $v = $v->toDateString();
+    return old($key, $v);
 };
 
 $isImportant = old('is_important', !empty($task->is_important));

@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @php
-$title = "Th\u{00EA}m c\u{00F4}ng vi\u{1EC7}c";
+$title = "Thêm công việc";
 $selectedList = old('list_id', $preSelectedListId ?? '');
 @endphp
 

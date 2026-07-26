@@ -191,7 +191,7 @@ $toolItems = [
                             </a>
                         @endforeach
                     @else
-                        <p class="sidebar-hint">Chưa có danh sách nào.</p>
+                        <p class="sidebar-hint"></p>
                     @endif
                 </div>
 

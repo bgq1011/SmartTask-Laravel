@@ -14,7 +14,6 @@ class TaskController extends Controller
     public function index(Request $request)
     {
         $tasks = Task::where('user_id', auth()->id())
-            ->whereNull('deleted_at')
             ->orderByDesc('created_at')
             ->get();
 
@@ -68,7 +67,7 @@ class TaskController extends Controller
     public function summary(Request $request)
     {
         $userId = auth()->id();
-        $baseQuery = Task::where('user_id', $userId)->whereNull('deleted_at');
+        $baseQuery = Task::where('user_id', $userId);
 
         $total = (clone $baseQuery)->count();
         $completed = (clone $baseQuery)->where('completed', true)->count();
@@ -84,7 +83,7 @@ class TaskController extends Controller
     {
         return response()->json(['data' => [
             'users' => User::count(),
-            'tasks' => Task::whereNull('deleted_at')->count(),
+            'tasks' => Task::count(),
         ]]);
     }
 }

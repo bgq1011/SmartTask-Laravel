@@ -80,7 +80,8 @@ class AuthController extends Controller
             return redirect('/login');
         }
 
-        return redirect('/register')->withErrors([], 'Đăng ký thất bại. Vui lòng thử lại.')->withInput();
+        session()->flash('error', 'Đăng ký thất bại. Vui lòng thử lại.');
+        return redirect('/register')->withInput();
     }
 
     public function logout(Request $request)

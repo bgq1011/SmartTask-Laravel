@@ -22,7 +22,7 @@ class Team extends Model
 
     public function users()
     {
-        return $this->belongsToMany(User::class, 'team_members')->withPivot('role')->withTimestamps();
+        return $this->belongsToMany(User::class, 'team_members')->withPivot('role');
     }
 
     public function tasks()
